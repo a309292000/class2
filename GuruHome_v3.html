@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咕嚕家 · 天竺鼠專屬寄宿美容</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF5EF;
+  --navy:#2C3E6B;
+  --coral:#E07B54;
+  --teal:#3D8C78;
+  --purple:#7B5EA7;
+  --gold:#C9953A;
+  --red:#C0392B;
+  --text:#2D2520;
+  --muted:#7A6A5F;
+  --border:#E8DDD5;
+  --white:#FFFFFF;
+  --card:#FFFCF9;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--text);font-family:'Noto Sans TC',sans-serif;line-height:1.7;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(251,245,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:38px;height:38px;background:var(--coral);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-name{font-family:'Noto Serif TC',serif;font-size:1.2rem;font-weight:700;color:var(--navy)}
+.logo-sub{font-size:.72rem;color:var(--muted);letter-spacing:.05em}
+.nav-links{display:flex;gap:.25rem}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.875rem;padding:.45rem .9rem;border-radius:8px;transition:.2s;white-space:nowrap}
+.nav-links a:hover{color:var(--coral);background:rgba(224,123,84,.08)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#1A2D50 100%);color:white;padding:80px 2rem 70px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-100px;top:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(224,123,84,.18) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;left:-80px;bottom:-80px;width:380px;height:380px;background:radial-gradient(circle,rgba(61,140,120,.15) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero-badge{display:inline-block;background:rgba(224,123,84,.2);color:#F4B99A;border:1px solid rgba(224,123,84,.35);padding:.35rem 1rem;border-radius:20px;font-size:.8rem;margin-bottom:1.25rem;letter-spacing:.05em}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:2.8rem;font-weight:700;line-height:1.25;margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{color:#A0B4CC;font-size:1.05rem;max-width:520px;margin-bottom:2rem;line-height:1.75}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:10px;font-size:.9rem;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:.25s;font-family:'Noto Sans TC',sans-serif}
+.btn-primary{background:var(--coral);color:white}
+.btn-primary:hover{background:#C96840;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:white;border:1.5px solid rgba(255,255,255,.3)}
+.btn-outline:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-family:'Noto Serif TC',serif;font-size:1.8rem;font-weight:700;color:white}
+.stat-label{font-size:.8rem;color:#7890A8;margin-top:.1rem}
+
+/* ── SECTION ── */
+.section{padding:72px 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:.75rem}
+.section-label::before{content:'';width:20px;height:2px;background:var(--coral);border-radius:2px}
+h2{font-family:'Noto Serif TC',serif;font-size:1.9rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.section-desc{color:var(--muted);font-size:1rem;max-width:560px;margin-bottom:2.5rem;line-height:1.75}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:768px){.grid-3,.grid-4{grid-template-columns:1fr 1fr}.grid-2{grid-template-columns:1fr}.nav-links{display:none}.hero h1{font-size:2rem}}
+@media(max-width:480px){.grid-3,.grid-4{grid-template-columns:1fr}}
+
+/* ── BREED CARDS ── */
+.breed-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.3s;cursor:pointer}
+.breed-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(44,62,107,.1);border-color:var(--coral)}
+.breed-img{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#F8F5F2}
+.breed-info{padding:1.1rem}
+.breed-name-zh{font-family:'Noto Serif TC',serif;font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.2rem}
+.breed-name-en{font-size:.78rem;color:var(--muted);margin-bottom:.75rem}
+.breed-tag{display:inline-block;font-size:.72rem;padding:.2rem .65rem;border-radius:20px;margin:.15rem .1rem}
+.breed-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin-top:.6rem}
+
+/* SVG Guinea Pigs */
+.gp-svg{width:110px;height:80px}
+
+/* ── FOOD SECTION ── */
+.food-tabs{display:flex;gap:.5rem;margin-bottom:1.75rem;flex-wrap:wrap}
+.food-tab{padding:.5rem 1.1rem;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:.875rem;cursor:pointer;transition:.2s;font-family:'Noto Sans TC',sans-serif}
+.food-tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.food-pane{display:none}
+.food-pane.active{display:grid}
+.food-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;display:flex;gap:.9rem;align-items:flex-start;transition:.2s}
+.food-card:hover{border-color:var(--teal);background:#F5FCFA}
+.food-card.danger{border-left:3px solid var(--red)}
+.food-card.danger:hover{border-color:var(--red);background:#FFF5F5}
+.food-icon{font-size:1.8rem;line-height:1;flex-shrink:0;margin-top:.1rem}
+.food-name{font-weight:600;font-size:.95rem;color:var(--navy);margin-bottom:.2rem}
+.food-note{font-size:.82rem;color:var(--muted);line-height:1.55}
+.food-freq{display:inline-block;font-size:.7rem;padding:.18rem .6rem;border-radius:20px;margin-top:.4rem;font-weight:500}
+
+/* ── SERVICES ── */
+.service-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.service-tab{padding:.55rem 1.2rem;border-radius:8px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:.875rem;cursor:pointer;transition:.2s;font-family:'Noto Sans TC',sans-serif}
+.service-tab.active{border-color:var(--coral);color:var(--coral);background:rgba(224,123,84,.06)}
+.service-pane{display:none}
+.service-pane.active{display:block}
+
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.5rem}
+@media(max-width:768px){.plan-grid{grid-template-columns:1fr}}
+.plan-card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--r);padding:1.5rem;position:relative;transition:.25s}
+.plan-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(44,62,107,.1)}
+.plan-card.featured{border-color:var(--coral);background:linear-gradient(135deg,#FFF8F5 0%,#FFFCF9 100%)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--coral);color:white;font-size:.72rem;font-weight:600;padding:.25rem .9rem;border-radius:20px;white-space:nowrap}
+.plan-name{font-family:'Noto Serif TC',serif;font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.5rem}
+.plan-price{font-size:1.9rem;font-weight:700;font-family:'Noto Serif TC',serif;color:var(--coral);margin:.4rem 0 .2rem}
+.plan-unit{font-size:.82rem;color:var(--muted)}
+.plan-divider{border:none;border-top:1px solid var(--border);margin:1rem 0}
+.plan-item{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.5rem;font-size:.875rem;color:var(--muted)}
+.plan-item::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:.05rem}
+
+.price-table{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;font-size:.9rem}
+.price-table th{background:var(--navy);color:white;padding:.75rem 1rem;text-align:left;font-weight:500;font-size:.85rem}
+.price-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.price-table tr:last-child td{border-bottom:none}
+.price-table tr:nth-child(even){background:#F8F4F0}
+.price-table tr:hover{background:#F2EDE7}
+.price-highlight{font-weight:600;color:var(--teal)}
+.price-category{background:rgba(44,62,107,.06)!important;font-weight:600;color:var(--navy)}
+
+/* ── DAILY JOURNAL ── */
+.journal-wrapper{background:var(--navy);border-radius:20px;padding:2.5rem;color:white;position:relative;overflow:hidden}
+.journal-wrapper::before{content:'';position:absolute;right:-60px;bottom:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(224,123,84,.12) 0%,transparent 70%)}
+.journal-title{font-family:'Noto Serif TC',serif;font-size:1.4rem;font-weight:700;margin-bottom:.5rem}
+.journal-sub{color:#8AAAC8;font-size:.9rem;margin-bottom:2rem;line-height:1.65}
+.journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;position:relative;z-index:1}
+@media(max-width:768px){.journal-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.journal-grid{grid-template-columns:1fr}}
+.journal-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1.2rem;transition:.25s}
+.journal-card:hover{background:rgba(255,255,255,.12);border-color:rgba(224,123,84,.4)}
+.journal-icon{font-size:1.6rem;margin-bottom:.65rem}
+.journal-card-title{font-size:.95rem;font-weight:600;margin-bottom:.5rem;color:white}
+.journal-items{list-style:none;padding:0}
+.journal-items li{font-size:.82rem;color:#8AAAC8;padding:.2rem 0;padding-left:.9rem;position:relative;line-height:1.5}
+.journal-items li::before{content:'·';position:absolute;left:0;color:var(--coral)}
+.journal-sample{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.5rem;margin-top:1.5rem;position:relative;z-index:1}
+.journal-sample-title{font-size:.82rem;color:#6890B0;margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.08em}
+.journal-day{display:grid;grid-template-columns:1fr;gap:.6rem}
+.journal-row{display:flex;gap:.75rem;align-items:flex-start}
+.j-label{font-size:.78rem;color:#6890B0;min-width:70px;flex-shrink:0;padding-top:.05rem}
+.j-val{font-size:.88rem;color:#C8D8E8;line-height:1.55}
+.j-good{color:#7DCCA8}
+.j-warn{color:#F4C46A}
+
+/* ── NOTE BOX ── */
+.note-box{display:flex;gap:1rem;background:rgba(201,149,58,.08);border:1px solid rgba(201,149,58,.25);border-radius:var(--r);padding:1.2rem 1.4rem;margin-top:1.25rem}
+.note-icon{font-size:1.3rem;flex-shrink:0}
+.note-text{font-size:.88rem;color:var(--text);line-height:1.65}
+.note-text strong{color:var(--navy)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);color:#8AAAC8;text-align:center;padding:2.5rem 2rem;font-size:.875rem;line-height:1.8}
+footer strong{color:white;font-family:'Noto Serif TC',serif}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── BADGE COLORS ── */
+.bg-teal{background:#E0F2EE;color:#2A6E5E}
+.bg-coral{background:#FEE8DF;color:#9C3E1E}
+.bg-navy{background:#E8EDF6;color:#1A3060}
+.bg-gold{background:#FEF3DC;color:#7A5A10}
+.bg-purple{background:#EDE8F5;color:#4A2E7A}
+.bg-gray{background:#EDEBE8;color:#5A5248}
+
+/* ── CONTACT CARDS ── */
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:.3s;display:flex;flex-direction:column;gap:.4rem}
+.contact-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(44,62,107,.1);border-color:var(--coral)}
+.contact-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:.5rem}
+.contact-name{font-family:'Noto Serif TC',serif;font-size:1.05rem;font-weight:700;color:var(--navy)}
+.contact-handle{font-size:.88rem;font-weight:600;color:var(--coral);margin-bottom:.25rem}
+.contact-desc{font-size:.85rem;color:var(--muted);line-height:1.65;flex:1}
+.contact-cta{margin-top:.75rem;font-size:.85rem;font-weight:600;color:var(--teal)}
+.contact-info{cursor:default}.contact-info:hover{border-color:var(--navy)}
+
+/* ── CALENDAR ── */
+.cal-wrap{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.75rem;overflow:hidden}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem}
+.cal-nav{display:flex;align-items:center;gap:.75rem}
+.cal-nav-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:.2s;color:var(--text)}
+.cal-nav-btn:hover{border-color:var(--coral);color:var(--coral);background:rgba(224,123,84,.06)}
+.cal-month{font-family:'Noto Serif TC',serif;font-size:1.15rem;font-weight:700;color:var(--navy);min-width:130px;text-align:center}
+.cal-legend{display:flex;gap:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:50%}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
+.cal-dow{text-align:center;font-size:.75rem;font-weight:600;color:var(--muted);padding:.35rem 0;letter-spacing:.04em}
+.cal-day{border-radius:10px;padding:.5rem .3rem;text-align:center;cursor:pointer;transition:.2s;border:1.5px solid transparent;min-height:60px;display:flex;flex-direction:column;align-items:center;gap:.2rem;background:var(--white)}
+.cal-day:hover:not(.empty):not(.past):not(.full):not(.closed){transform:scale(1.04);border-color:var(--navy)}
+.cal-day.empty{background:transparent;cursor:default;pointer-events:none}
+.cal-day.past{opacity:.32;cursor:default;pointer-events:none}
+.cal-day.selected{border-color:var(--navy)!important;box-shadow:0 0 0 3px rgba(44,62,107,.15)}
+.cal-date{font-size:.9rem;font-weight:600;color:var(--text)}
+.cal-avail{font-size:.65rem;font-weight:500;margin-top:.05rem}
+.cal-status{width:8px;height:8px;border-radius:50%;margin-top:.05rem}
+.cal-day.open{background:#F0FDF4;border-color:#BBF7D0}
+.cal-day.limited{background:#FFFBEB;border-color:#FDE68A}
+.cal-day.full{background:#FEF2F2;border-color:#FECACA;cursor:not-allowed}
+.cal-day.closed{background:#F8FAFC;cursor:not-allowed}
+.detail-panel{margin-top:1.25rem;padding:1.25rem 1.5rem;background:var(--cream);border-radius:14px;border:1px solid var(--border)}
+.detail-date{font-family:'Noto Serif TC',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.75rem}
+.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+@media(max-width:580px){.slot-grid{grid-template-columns:repeat(2,1fr)}.cal-avail{display:none}}
+.slot-btn{padding:.5rem .3rem;border-radius:8px;border:1.5px solid var(--border);background:white;font-size:.82rem;font-weight:500;cursor:pointer;transition:.2s;font-family:'Noto Sans TC',sans-serif;text-align:center;width:100%}
+.slot-btn.available{border-color:#BBF7D0;color:#166534;background:#F0FDF4}
+.slot-btn.available:hover{background:#DCFCE7;border-color:#22C55E}
+.slot-btn.taken{background:#F8FAFC;color:#94A3B8;cursor:not-allowed;border-color:#E2E8F0;text-decoration:line-through}
+.book-btn{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;padding:.65rem 1.4rem;background:#06C755;color:white;border:none;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:'Noto Sans TC',sans-serif;text-decoration:none;transition:.2s}
+.book-btn:hover{background:#05A344;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🐹</div>
+      <div><div class="logo-name">咕嚕家</div><div class="logo-sub">天竺鼠專屬寄宿美容</div></div>
+    </a>
+    <div class="nav-links">
+      <a href="#breeds">品種介紹</a>
+      <a href="#food">飲食指南</a>
+      <a href="#services">服務項目</a>
+      <a href="#journal">每日日誌</a>
+      <a href="#booking">預約空檔</a>
+      <a href="#contact">聯絡我們</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🏠 桃園區 · 天竺鼠專門寄宿</div>
+    <h1>出差在外，<br><em>天竺鼠也能安心。</em></h1>
+    <p>咕嚕家是桃園區專門服務天竺鼠的寄宿美容保母。我們懂每一種品種的需求、每一種毛色的日常，讓你出門的每一天都能放心。</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn btn-primary">查看服務方案 →</a>
+      <a href="#journal" class="btn btn-outline">了解每日日誌</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">每日</span><span class="stat-label">寄宿日誌回報</span></div>
+      <div class="stat"><span class="stat-num">NT$420</span><span class="stat-label">主力方案起</span></div>
+      <div class="stat"><span class="stat-num">6 種</span><span class="stat-label">品種皆可接受</span></div>
+      <div class="stat"><span class="stat-num">24hr</span><span class="stat-label">異常即時通報</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BREEDS -->
+<section class="section" id="breeds" style="background:var(--white)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">品種介紹</div>
+      <h2>我們接受的天竺鼠品種</h2>
+      <p class="section-desc">不同品種的天竺鼠有不同的照顧需求，咕嚕家熟悉各品種特性，確保每隻毛孩都能得到最適合自己的照顧方式。</p>
+    </div>
+    <div class="grid-3 reveal">
+
+      <!-- American -->
+      <div class="breed-card">
+        <div class="breed-img" style="background:linear-gradient(135deg,#FFF3EE,#FFE5D8)">
+          <svg class="gp-svg" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="48" rx="40" ry="26" fill="#C8956A" opacity=".9"/>
+            <ellipse cx="55" cy="48" rx="38" ry="24" fill="#D9A87A"/>
+            <ellipse cx="30" cy="42" rx="12" ry="18" fill="#D9A87A"/>
+            <ellipse cx="30" cy="36" rx="8" ry="12" fill="#C8956A"/>
+            <circle cx="22" cy="28" r="6" fill="#E8C09A"/>
+            <circle cx="20" cy="28" r="2.5" fill="#3A2520"/>
+            <circle cx="21" cy="27" r=".8" fill="white"/>
+            <ellipse cx="24" cy="34" r="3.5" fill="#E0B09A" opacity=".7"/>
+            <line x1="20" y1="32" x2="12" y2="30" stroke="#A07050" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="33" x2="11" y2="33" stroke="#A07050" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="34" x2="12" y2="36" stroke="#A07050" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse cx="78" cy="58" rx="8" ry="5" fill="#C8956A" opacity=".8"/>
+            <ellipse cx="33" cy="62" rx="8" ry="4" fill="#C8956A" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="breed-info">
+          <div class="breed-name-zh">美國短毛天竺鼠</div>
+          <div class="breed-name-en">American Guinea Pig</div>
+          <span class="breed-tag bg-teal">入門首選</span>
+          <span class="breed-tag bg-coral">最常見品種</span>
+          <div class="breed-desc">毛短平滑、性格溫和好親近，是台灣最普遍的品種。毛色豐富多樣，照顧難度低，非常適合初次飼養者。每週梳毛一次即可，不易打結。</div>
+        </div>
+      </div>
+
+      <!-- Abyssinian -->
+      <div class="breed-card">
+        <div class="breed-img" style="background:linear-gradient(135deg,#EEF5FF,#DDE8F8)">
+          <svg class="gp-svg" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="48" rx="40" ry="26" fill="#7A9EC8" opacity=".9"/>
+            <ellipse cx="55" cy="48" rx="38" ry="24" fill="#8AAED8"/>
+            <!-- Rosette texture lines -->
+            <path d="M35 38 Q40 32 45 38 Q40 44 35 38Z" fill="#6A8EB8" opacity=".7"/>
+            <path d="M55 35 Q60 29 65 35 Q60 41 55 35Z" fill="#6A8EB8" opacity=".7"/>
+            <path d="M45 52 Q50 46 55 52 Q50 58 45 52Z" fill="#6A8EB8" opacity=".7"/>
+            <path d="M65 50 Q70 44 75 50 Q70 56 65 50Z" fill="#6A8EB8" opacity=".7"/>
+            <ellipse cx="30" cy="42" rx="12" ry="18" fill="#8AAED8"/>
+            <ellipse cx="30" cy="36" rx="8" ry="12" fill="#7A9EC8"/>
+            <path d="M22 28 Q25 22 28 28 Q25 34 22 28Z" fill="#6A8EB8" opacity=".8"/>
+            <circle cx="22" cy="28" r="5.5" fill="#9AC8E8" opacity=".5"/>
+            <circle cx="20" cy="28" r="2.5" fill="#2A2020"/>
+            <circle cx="21" cy="27" r=".8" fill="white"/>
+            <line x1="20" y1="32" x2="11" y2="30" stroke="#5A7090" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="33" x2="10" y2="33" stroke="#5A7090" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="20" y1="34" x2="11" y2="36" stroke="#5A7090" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="breed-info">
+          <div class="breed-name-zh">阿比西尼亞天竺鼠</div>
+          <div class="breed-name-en">Abyssinian Guinea Pig</div>
+          <span class="breed-tag bg-navy">捲毛玫瑰紋</span>
+          <span class="breed-tag bg-gold">活潑好動</span>
+          <div class="breed-desc">毛皮呈現多個玫瑰花紋（rosette），外觀蓬鬆立體，個性活潑愛探索。需較多互動時間，每週梳毛 2–3 次，花紋在換毛期特別明顯。</div>
+        </div>
+      </div>
+
+      <!-- Peruvian -->
+      <div class="breed-card">
+        <div class="breed-img" style="background:linear-gradient(135deg,#F0EFF8,#E2E0F2)">
+          <svg class="gp-svg" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="48" rx="44" ry="28" fill="#B8B0D8" opacity=".5"/>
+            <!-- Long hair flowing lines -->
+            <path d="M15 50 Q30 35 55 42 Q80 35 95 50 Q80 65 55 58 Q30 65 15 50Z" fill="#C8C0E0" opacity=".8"/>
+            <path d="M12 48 Q28 30 55 40 Q82 30 98 48" stroke="#A898C8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M14 52 Q30 38 55 44 Q80 38 96 52" stroke="#B8B0D8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M16 56 Q32 45 55 48 Q78 45 94 56" stroke="#C8C0E0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Body -->
+            <ellipse cx="55" cy="48" rx="28" ry="18" fill="#D0C8E8"/>
+            <ellipse cx="30" cy="42" rx="10" ry="14" fill="#D0C8E8"/>
+            <!-- Head fur sweeping forward -->
+            <path d="M16 36 Q22 22 32 28" stroke="#A898C8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M14 40 Q20 26 30 30" stroke="#B8B0D8" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="28" r="2.5" fill="#2A2020"/>
+            <circle cx="21" cy="27" r=".8" fill="white"/>
+          </svg>
+        </div>
+        <div class="breed-info">
+          <div class="breed-name-zh">秘魯長毛天竺鼠</div>
+          <div class="breed-name-en">Peruvian Guinea Pig</div>
+          <span class="breed-tag bg-purple">長毛品種</span>
+          <span class="breed-tag bg-coral">需定期修剪</span>
+          <div class="breed-desc">全身長毛可達 20cm 以上，外觀華麗高貴，但需要最高頻率的梳毛照護（每日）。寄宿期間我們會每日幫牠整理毛髮，避免打結和藏汙納垢。</div>
+        </div>
+      </div>
+
+      <!-- Teddy -->
+      <div class="breed-card">
+        <div class="breed-img" style="background:linear-gradient(135deg,#F5F0E8,#EDE5D8)">
+          <svg class="gp-svg" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fluffy texture via overlapping circles -->
+            <circle cx="35" cy="52" r="18" fill="#C8A870" opacity=".6"/>
+            <circle cx="55" cy="55" r="22" fill="#D4B482" opacity=".7"/>
+            <circle cx="72" cy="52" r="16" fill="#C8A870" opacity=".6"/>
+            <circle cx="45" cy="44" r="16" fill="#D8B88A" opacity=".8"/>
+            <circle cx="65" cy="44" r="14" fill="#CCA870" opacity=".7"/>
+            <!-- Core body -->
+            <ellipse cx="55" cy="50" rx="34" ry="22" fill="#DCBC8A"/>
+            <ellipse cx="30" cy="42" rx="10" ry="15" fill="#D4B482"/>
+            <!-- Fluffy texture dots -->
+            <circle cx="40" cy="40" r="5" fill="#C8A870" opacity=".5"/>
+            <circle cx="60" cy="38" r="4" fill="#C8A870" opacity=".4"/>
+            <circle cx="70" cy="50" r="6" fill="#D0AE78" opacity=".5"/>
+            <circle cx="20" cy="28" r="2.5" fill="#2A2020"/>
+            <circle cx="21" cy="27" r=".8" fill="white"/>
+            <ellipse cx="24" cy="33" r="3" fill="#EAC898" opacity=".7"/>
+            <line x1="19" y1="32" x2="11" y2="30" stroke="#A08050" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="19" y1="33" x2="10" y2="33" stroke="#A08050" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="breed-info">
+          <div class="breed-name-zh">泰迪天竺鼠</div>
+          <div class="breed-name-en">Teddy Guinea Pig</div>
+          <span class="breed-tag bg-gold">鬆軟毛質</span>
+          <span class="breed-tag bg-teal">親人溫和</span>
+          <div class="breed-desc">毛髮短而蓬鬆直立，摸起來像絨毛玩具，極受歡迎。毛質密實易藏污垢，需定期清潔屁股區域。個性溫順親人，是理想的寵物伴侶。</div>
+        </div>
+      </div>
+
+      <!-- Dutch -->
+      <div class="breed-card">
+        <div class="breed-img" style="background:linear-gradient(135deg,#FFF5F0,#FFE8DF)">
+          <svg class="gp-svg" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="48" rx="40" ry="26" fill="#2A2020"/>
+            <ellipse cx="30" cy="42" rx="12" ry="18" fill="#2A2020"/>
+            <!-- White patches (Dutch pattern) -->
+            <ellipse cx="30" cy="38" rx="10" ry="14" fill="white"/>
+            <path d="M15 42 Q30 30 45 42 Q45 58 30 58 Q15 58 15 42Z" fill="white" opacity=".95"/>
+            <ellipse cx="70" cy="52" rx="16" ry="12" fill="white"/>
+            <!-- Black returns -->
+            <ellipse cx="55" cy="44" rx="12" ry="14" fill="#2A2020"/>
+            <circle cx="22" cy="28" r="6" fill="white"/>
+            <circle cx="20" cy="28" r="2.8" fill="#1A1010"/>
+            <circle cx="21" cy="27" r=".9" fill="white"/>
+            <ellipse cx="25" cy="34" r="3" fill="#FFBBAA" opacity=".8"/>
+            <line x1="19" y1="32" x2="11" y2="30" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="19" y1="33" x2="10" y2="33" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="19" y1="34" x2="11" y2="36" stroke="#808080" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="breed-info">
+          <div class="breed-name-zh">荷蘭天竺鼠</div>
+          <div class="breed-name-en">Dutch Guinea Pig</div>
+          <span class="breed-tag bg-navy">黑白花色</span>
+          <span class="breed-tag bg-teal">辨識度高</span>
+          <div class="breed-desc">黑白或棕白雙色花紋非常醒目，臉部白色標誌是最大特徵。個性活潑，社交性強，非常適合多隻一起飼養。短毛容易照顧。</div>
+        </div>
+      </div>
+
+      <!-- Skinny pig -->
+      <div class="breed-card">
+        <div class="breed-img" style="background:linear-gradient(135deg,#F8F0F8,#F0E0F0)">
+          <svg class="gp-svg" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="55" cy="50" rx="40" ry="24" fill="#E8C8B8"/>
+            <ellipse cx="30" cy="43" rx="12" ry="17" fill="#E8C8B8"/>
+            <!-- Skin texture wrinkles -->
+            <path d="M40 42 Q55 38 70 42" stroke="#D0B0A0" stroke-width="1.2" fill="none"/>
+            <path d="M38 48 Q55 44 72 48" stroke="#D0B0A0" stroke-width="1.2" fill="none"/>
+            <path d="M40 54 Q55 50 70 54" stroke="#D0B0A0" stroke-width="1.2" fill="none"/>
+            <!-- Tiny hair tufts on top -->
+            <path d="M28 24 Q30 16 32 24" stroke="#A08070" stroke-width="2" fill="none"/>
+            <path d="M31 22 Q34 14 37 22" stroke="#A08070" stroke-width="2" fill="none"/>
+            <circle cx="20" cy="30" r="6" fill="#E0B8A8"/>
+            <circle cx="18" cy="30" r="2.8" fill="#1A1010"/>
+            <circle cx="19" cy="29" r=".9" fill="white"/>
+            <!-- Ear veins visible -->
+            <ellipse cx="30" cy="24" rx="6" ry="9" fill="#F0D0C0"/>
+            <ellipse cx="30" cy="24" rx="3" ry="5" fill="#E8C0B0" opacity=".6"/>
+            <line x1="17" y1="33" x2="9" y2="31" stroke="#C0A898" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="17" y1="34" x2="8" y2="34" stroke="#C0A898" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="breed-info">
+          <div class="breed-name-zh">無毛天竺鼠（Skinny Pig）</div>
+          <div class="breed-name-en">Skinny Guinea Pig</div>
+          <span class="breed-tag bg-purple">特殊品種</span>
+          <span class="breed-tag bg-coral">溫控需求</span>
+          <div class="breed-desc">幾乎無毛，皮膚光滑，頭頂僅有少許毛髮。需特別注意保溫（維持 26–28°C）、避免陽光直射及皮膚乾燥。咕嚕家提供恆溫環境，是接受此品種的少數保母。</div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+<!-- FOOD -->
+<section class="section" id="food">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">飲食指南</div>
+      <h2>天竺鼠的正確飲食</h2>
+      <p class="section-desc">天竺鼠無法自行合成維生素 C，飲食搭配非常重要。咕嚕家會詳細記錄每日飲食，並依據你的指示準備正確的食物。</p>
+    </div>
+    <div class="food-tabs reveal">
+      <button class="food-tab active" onclick="switchFood('hay')">🌿 牧草</button>
+      <button class="food-tab" onclick="switchFood('veg')">🥬 蔬菜</button>
+      <button class="food-tab" onclick="switchFood('fruit')">🍓 水果</button>
+      <button class="food-tab" onclick="switchFood('pellet')">🫘 飼料</button>
+      <button class="food-tab" onclick="switchFood('danger')">⚠️ 禁忌食物</button>
+    </div>
+
+    <div id="food-hay" class="food-pane active grid-2">
+      <div class="food-card">
+        <div class="food-icon">🌾</div>
+        <div><div class="food-name">提摩西草 Timothy Hay</div><div class="food-note">最重要的主食，佔每日飲食 80% 以上。富含纖維，幫助腸道蠕動（預防 GI 遲緩）、磨損牙齒，全天無限量供應。</div><span class="food-freq bg-teal">無限量供應</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-icon">🌱</div>
+        <div><div class="food-name">果園草 Orchard Grass</div><div class="food-note">口感較甜，嗜口性高，適合挑食或換牙期的天竺鼠。可與提摩西草混合，增加採食意願。</div><span class="food-freq bg-navy">每日可供應</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-icon">🌿</div>
+        <div><div class="food-name">燕麥草 Oat Hay</div><div class="food-note">含有燕麥穗，是極受歡迎的零食型牧草。富含纖維但熱量稍高，建議適量搭配，不宜作為主要牧草。</div><span class="food-freq bg-gold">少量搭配</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-icon">🪴</div>
+        <div><div class="food-name">苜蓿草 Alfalfa</div><div class="food-note">鈣質和蛋白質豐富，適合幼天竺鼠（6個月以下）和懷孕母竺。成年天竺鼠過量攝取會導致腎結石，需嚴格控制用量。</div><span class="food-freq bg-coral">幼竺 / 孕竺專用</span></div>
+      </div>
+    </div>
+
+    <div id="food-veg" class="food-pane grid-2" style="display:none">
+      <div class="food-card"><div class="food-icon">🥬</div><div><div class="food-name">大陸妹 / 萵苣</div><div class="food-note">含維生素 C，水分多，是咕嚕家最常備的蔬菜。新鮮葉片直接提供，每日 1–2 片。富含水份有助補水。</div><span class="food-freq bg-teal">每日 1–2 片</span></div></div>
+      <div class="food-card"><div class="food-icon">🫑</div><div><div class="food-name">甜椒（紅/黃）</div><div class="food-note">維生素 C 含量極高（是橘子的 2 倍），是最推薦補充維生素 C 的蔬菜。切小塊，每日少量。避免青椒（刺激性較強）。</div><span class="food-freq bg-teal">每日少量</span></div></div>
+      <div class="food-card"><div class="food-icon">🥦</div><div><div class="food-name">青花菜（西蘭花）</div><div class="food-note">富含維生素 C 和纖維。但含有可能引起脹氣的成分，初次給予需少量測試反應，每週 2–3 次為宜。</div><span class="food-freq bg-navy">每週 2–3 次</span></div></div>
+      <div class="food-card"><div class="food-icon">🥕</div><div><div class="food-name">紅蘿蔔</div><div class="food-note">受大多數天竺鼠喜愛的點心型蔬菜。糖分略高，不宜每日大量。葉子反而更健康，如有葉子可一起給予。</div><span class="food-freq bg-gold">每週 2–3 次</span></div></div>
+      <div class="food-card"><div class="food-icon">🌿</div><div><div class="food-name">香菜（芫荽）</div><div class="food-note">多數天竺鼠非常喜愛，氣味強烈。含維生素 C，適量提供。若天竺鼠不喜歡氣味可跳過，勿強迫。</div><span class="food-freq bg-navy">少量提供</span></div></div>
+      <div class="food-card"><div class="food-icon">🥒</div><div><div class="food-name">小黃瓜</div><div class="food-note">水分含量極高，夏季補水佳選。熱量極低，幾乎無刺激性，非常安全。但營養密度不高，不能取代主要蔬菜。</div><span class="food-freq bg-teal">每日可提供</span></div></div>
+    </div>
+
+    <div id="food-fruit" class="food-pane grid-2" style="display:none">
+      <div class="food-card"><div class="food-icon">🍓</div><div><div class="food-name">草莓</div><div class="food-note">含維生素 C，甜度適中，大多數天竺鼠非常喜愛。每次 1 顆小草莓即可，糖分不低需控制頻率。</div><span class="food-freq bg-gold">每週 1–2 次</span></div></div>
+      <div class="food-card"><div class="food-icon">🍎</div><div><div class="food-name">蘋果（去籽）</div><div class="food-note">蘋果籽含微量氰化物，務必去除果核與籽。果肉安全，可切小塊提供。選擇較酸品種，甜度不宜過高。</div><span class="food-freq bg-gold">去籽，每週 1–2 次</span></div></div>
+      <div class="food-card"><div class="food-icon">🍇</div><div><div class="food-name">葡萄（去皮去籽）</div><div class="food-note">糖分極高，請嚴格限量。去皮去籽後，每次最多 1–2 顆，偶爾作為獎勵零食。</div><span class="food-freq bg-coral">偶爾，1–2 顆</span></div></div>
+      <div class="food-card"><div class="food-icon">🍉</div><div><div class="food-name">西瓜（去皮去籽）</div><div class="food-note">夏日補水神器，水分達 90%。去除果皮（殘留農藥）和黑籽，小塊提供。糖分偏高，涼爽清爽但不宜過量。</div><span class="food-freq bg-gold">夏季，少量</span></div></div>
+    </div>
+
+    <div id="food-pellet" class="food-pane grid-2" style="display:none">
+      <div class="food-card"><div class="food-icon">🫘</div><div><div class="food-name">天竺鼠專用顆粒飼料</div><div class="food-note">補充牧草無法提供的維生素 C 及其他營養。選擇成分單純、不含種子堅果混合物的純顆粒飼料。每日約 1/8 杯（約 20–25g）。</div><span class="food-freq bg-teal">每日 20–25g</span></div></div>
+      <div class="food-card"><div class="food-icon">⚠️</div><div><div class="food-name">注意：避免混合飼料</div><div class="food-note">市售「混合型飼料」含有玉米、種子、乾果等高脂肪成分，天竺鼠會只挑零食吃而忽略主食，長期導致營養不均衡。請選擇純顆粒型。</div><span class="food-freq bg-coral">純顆粒才安全</span></div></div>
+    </div>
+
+    <div id="food-danger" class="food-pane grid-2" style="display:none">
+      <div class="food-card danger"><div class="food-icon">🧅</div><div><div class="food-name">洋蔥 / 大蒜 / 韭菜</div><div class="food-note">含有機硫化物，會破壞紅血球，造成溶血性貧血。即使少量也可能致命，絕對禁止。</div><span class="food-freq bg-coral">劇毒，絕對禁止</span></div></div>
+      <div class="food-card danger"><div class="food-icon">🍫</div><div><div class="food-name">巧克力 / 咖啡 / 茶</div><div class="food-note">含可可鹼和咖啡因，對天竺鼠中樞神經有毒性。即使微量也可能造成心跳過速、抽搐。</div><span class="food-freq bg-coral">劇毒，絕對禁止</span></div></div>
+      <div class="food-card danger"><div class="food-icon">🥑</div><div><div class="food-name">酪梨</div><div class="food-note">含 Persin 毒素，對多種小動物有毒。所有部位（果肉、果皮、果核、葉子）均不可給予。</div><span class="food-freq bg-coral">全株有毒</span></div></div>
+      <div class="food-card danger"><div class="food-icon">🥔</div><div><div class="food-name">馬鈴薯（生食）</div><div class="food-note">生馬鈴薯含龍葵鹼（Solanine），有毒。特別是發芽或變綠的部分毒性更強。熟馬鈴薯也不適合給予。</div><span class="food-freq bg-coral">生食有毒</span></div></div>
+      <div class="food-card danger"><div class="food-icon">🍬</div><div><div class="food-name">糖果 / 餅乾 / 人類零食</div><div class="food-note">高糖高鹽加工食品對天竺鼠腸胃系統造成嚴重負擔，可能引發腹瀉、腸炎，長期傷害肝腎功能。</div><span class="food-freq bg-coral">絕對禁止</span></div></div>
+      <div class="food-card danger"><div class="food-icon">🌺</div><div><div class="food-name">菠菜 / 甜菜（過量）</div><div class="food-note">草酸含量高，過量攝取會與鈣結合形成草酸鈣，導致泌尿道結石。偶爾少量可以，但不適合每日給予。</div><span class="food-freq bg-gold">偶爾少量可</span></div></div>
+    </div>
+
+    <div class="note-box reveal">
+      <span class="note-icon">💡</span>
+      <div class="note-text"><strong>咕嚕家的飲食政策：</strong>每次寄宿前，我們會請飼主填寫「天竺鼠健康檔案」，記錄平時的飲食習慣、品牌偏好與禁忌。照顧期間嚴格按照飼主指示準備食物，每日詳細記錄進食量，如有異常拒食立即通報。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="background:var(--white)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">服務項目</div>
+      <h2>咕嚕家的完整服務</h2>
+      <p class="section-desc">從日常寄宿到專業美容，每一項服務都以天竺鼠的健康與舒適為第一考量。</p>
+    </div>
+    <div class="service-tabs reveal">
+      <button class="service-tab active" onclick="switchService('boarding')">🏠 寄宿服務</button>
+      <button class="service-tab" onclick="switchService('grooming')">✂️ 美容服務</button>
+      <button class="service-tab" onclick="switchService('addons')">➕ 加值服務</button>
+    </div>
+
+    <div id="svc-boarding" class="service-pane active">
+      <div class="plan-grid">
+        <div class="plan-card">
+          <div class="plan-name">基礎方案</div>
+          <div class="plan-price">NT$300</div>
+          <div class="plan-unit">每天 / 每隻</div>
+          <hr class="plan-divider">
+          <div class="plan-item">每日餵食（牧草 + 蔬菜）</div>
+          <div class="plan-item">補充飲水</div>
+          <div class="plan-item">每日放風 20 分鐘</div>
+          <div class="plan-item">環境清潔</div>
+          <div class="plan-item">每 2 天照片回報</div>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-badge">主力推薦</div>
+          <div class="plan-name">標準方案（含每日日誌）</div>
+          <div class="plan-price">NT$420</div>
+          <div class="plan-unit">每天 / 每隻</div>
+          <hr class="plan-divider">
+          <div class="plan-item">每日餵食（牧草 + 蔬菜）</div>
+          <div class="plan-item">補充飲水</div>
+          <div class="plan-item">每日放風 30 分鐘</div>
+          <div class="plan-item">環境清潔</div>
+          <div class="plan-item" style="color:var(--coral)"><strong>每日詳細健康日誌</strong></div>
+          <div class="plan-item" style="color:var(--coral)"><strong>照片 + 短影片回報</strong></div>
+          <div class="plan-item">異常即時通報</div>
+        </div>
+        <div class="plan-card">
+          <div class="plan-name">多隻同寄</div>
+          <div class="plan-price">NT$360</div>
+          <div class="plan-unit">每天 / 每隻（第 2 隻起）</div>
+          <hr class="plan-divider">
+          <div class="plan-item">標準方案全部內容</div>
+          <div class="plan-item">同一飼主合寄優惠</div>
+          <div class="plan-item">7 天以上再享 9 折</div>
+          <div class="plan-item">群居互動觀察記錄</div>
+        </div>
+      </div>
+      <div class="note-box">
+        <span class="note-icon">📝</span>
+        <div class="note-text"><strong>第一次預約流程：</strong>聯繫我們 → 確認日期與天竺鼠數量 → 安排到府或帶來見面確認環境 → 填寫「天竺鼠健康檔案」→ 出發當天交接，享受放心的旅程。</div>
+      </div>
+    </div>
+
+    <div id="svc-grooming" class="service-pane" style="display:none">
+      <table class="price-table">
+        <thead><tr><th>服務項目</th><th>說明</th><th>參考時間</th><th>費用</th></tr></thead>
+        <tbody>
+          <tr class="price-category"><td colspan="4">單項基礎</td></tr>
+          <tr><td>剪指甲</td><td>四肢全部修剪，使用小動物專用指甲剪，安全舒適</td><td>10–15 分鐘</td><td class="price-highlight">NT$120</td></tr>
+          <tr><td>清耳朵</td><td>使用棉球輕柔清潔耳道外部，移除污垢與多餘耳垢</td><td>10 分鐘</td><td class="price-highlight">NT$120</td></tr>
+          <tr><td>清屁囊（公天限定）</td><td>公天竺鼠特有，清除屁囊（Grease Gland）堆積的油脂</td><td>15 分鐘</td><td class="price-highlight">NT$120</td></tr>
+          <tr><td>局部剃毛（屁股）</td><td>長毛或泰迪品種的屁股區域修剪，保持清潔衛生</td><td>20 分鐘</td><td class="price-highlight">NT$200</td></tr>
+          <tr class="price-category"><td colspan="4">洗浴護理</td></tr>
+          <tr><td>全身洗澡</td><td>使用天竺鼠專用低敏洗毛精，溫水輕柔清洗後完整吹乾</td><td>40–50 分鐘</td><td class="price-highlight">NT$450</td></tr>
+          <tr class="price-category"><td colspan="4">套餐組合（含所有項目）</td></tr>
+          <tr><td>屁屁清爽組合（母天）</td><td>剪指甲 + 清耳朵 + 局部修剪</td><td>45–60 分鐘</td><td class="price-highlight">NT$380</td></tr>
+          <tr><td>屁屁清爽組合（公天）</td><td>剪指甲 + 清耳朵 + 局部修剪 + 清屁囊</td><td>50–65 分鐘</td><td class="price-highlight">NT$440</td></tr>
+          <tr><td style="font-weight:600;color:var(--navy)">全套美容組合（母天）</td><td>洗澡 + 剪指甲 + 清耳朵 + 局部修剪</td><td>90–110 分鐘</td><td class="price-highlight" style="font-size:1rem;color:var(--coral)">NT$880</td></tr>
+          <tr><td style="font-weight:600;color:var(--navy)">全套美容組合（公天）</td><td>洗澡 + 剪指甲 + 清耳朵 + 局部修剪 + 清屁囊</td><td>95–120 分鐘</td><td class="price-highlight" style="font-size:1rem;color:var(--coral)">NT$950</td></tr>
+        </tbody>
+      </table>
+      <div class="note-box" style="margin-top:1.25rem">
+        <span class="note-icon">✂️</span>
+        <div class="note-text"><strong>美容注意事項：</strong>洗澡前建議先確認天竺鼠無呼吸道問題，且避免在換毛旺盛期洗澡。長毛品種（秘魯）每月至少美容一次；短毛品種（美國、荷蘭）視需求約 2–3 個月一次。<strong>寄宿期間加購美容可享 9 折。</strong></div>
+      </div>
+    </div>
+
+    <div id="svc-addons" class="service-pane" style="display:none">
+      <div class="grid-2">
+        <div class="plan-card"><div class="plan-name">🚗 到府接送服務</div><div class="plan-price" style="font-size:1.5rem">NT$200–350</div><div class="plan-unit">單趟，依距離計算</div><hr class="plan-divider"><div class="plan-item">飼主出發當天到府取天竺鼠</div><div class="plan-item">返回當天親送回家</div><div class="plan-item">減少天竺鼠搬運壓力</div><div class="plan-item">彈性配合出發時間</div></div>
+        <div class="plan-card"><div class="plan-name">📦 備用籠具提供</div><div class="plan-price" style="font-size:1.5rem">NT$0（免費）</div><div class="plan-unit">飼主無需攜帶大型籠具</div><hr class="plan-divider"><div class="plan-item">備有清潔籠具可直接使用</div><div class="plan-item">減少搬運困難</div><div class="plan-item">籠具消毒後提供</div><div class="plan-item">需事先告知使用需求</div></div>
+        <div class="plan-card"><div class="plan-name">⚕️ 緊急就醫協助</div><div class="plan-price" style="font-size:1.5rem">NT$0（免費協助）</div><div class="plan-unit">醫療費用由飼主負擔</div><hr class="plan-divider"><div class="plan-item">配合特約動物醫院</div><div class="plan-item">異常即時聯繫飼主確認</div><div class="plan-item">陪同就醫並回報診療結果</div><div class="plan-item">事先確認飼主授權</div></div>
+        <div class="plan-card"><div class="plan-name">📸 精選照片包</div><div class="plan-price" style="font-size:1.5rem">NT$150</div><div class="plan-unit">整個寄宿期間精選 10 張</div><hr class="plan-divider"><div class="plan-item">精選最可愛的照片</div><div class="plan-item">高解析度，可直接發 IG</div><div class="plan-item">附簡單可愛的邊框</div><div class="plan-item">寄宿結束後提供</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY JOURNAL -->
+<section class="section" id="journal">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">每日健康日誌</div>
+      <h2>我們如何記錄你的天竺鼠</h2>
+      <p class="section-desc">每日日誌是咕嚕家最核心的差異化服務。我們不只說「牠還好」，而是用具體的觀察數據，讓你在任何地方都能掌握天竺鼠的真實狀況。</p>
+    </div>
+    <div class="journal-wrapper reveal">
+      <div class="journal-title">每日健康日誌 — 六大觀察項目</div>
+      <div class="journal-sub">每天固定於晚間 7–9 點傳送，包含照片或短影片，飼主隨時可透過 Line 詢問細節。</div>
+      <div class="journal-grid">
+        <div class="journal-card">
+          <div class="journal-icon">🌿</div>
+          <div class="journal-card-title">飲食狀況</div>
+          <ul class="journal-items">
+            <li>牧草種類與今日消耗量</li>
+            <li>蔬菜品項及進食量（全吃/剩餘/完全不吃）</li>
+            <li>飼料攝取量（正常/偏少/偏多）</li>
+            <li>飲水量是否正常</li>
+            <li>有無拒食或挑食現象</li>
+          </ul>
+        </div>
+        <div class="journal-card">
+          <div class="journal-icon">🐾</div>
+          <div class="journal-card-title">活動與精神</div>
+          <ul class="journal-items">
+            <li>放風時間（幾分鐘）及活動範圍</li>
+            <li>精神狀態（活潑/安靜/嗜睡）</li>
+            <li>對互動的反應（主動靠近/迴避/正常）</li>
+            <li>有無特殊行為（轉圈/側躺/磨牙）</li>
+            <li>同籠天竺鼠互動狀況</li>
+          </ul>
+        </div>
+        <div class="journal-card">
+          <div class="journal-icon">👁️</div>
+          <div class="journal-card-title">外觀觀察</div>
+          <ul class="journal-items">
+            <li>眼睛（明亮/分泌物/腫脹）</li>
+            <li>鼻子（乾燥/流鼻涕/打噴嚏）</li>
+            <li>毛髮（光澤/蓬亂/是否掉毛）</li>
+            <li>皮膚（有無紅腫、結痂、脫皮）</li>
+            <li>四肢和腳掌狀況</li>
+          </ul>
+        </div>
+        <div class="journal-card">
+          <div class="journal-icon">💩</div>
+          <div class="journal-card-title">糞便觀察</div>
+          <ul class="journal-items">
+            <li>糞便數量（正常/明顯減少）</li>
+            <li>糞便形狀（圓柱形正常/不成形異常）</li>
+            <li>糞便顏色（深綠/棕色正常/偏白或血絲需注意）</li>
+            <li>是否有腹瀉或稀便</li>
+            <li>盲腸便是否正常攝取</li>
+          </ul>
+        </div>
+        <div class="journal-card">
+          <div class="journal-icon">⚖️</div>
+          <div class="journal-card-title">體重紀錄</div>
+          <ul class="journal-items">
+            <li>每日定時秤重（飯前空腹）</li>
+            <li>記錄數值（g）</li>
+            <li>計算與前日差異</li>
+            <li>連續 2 天下降 5% 以上則通報</li>
+            <li>整段寄宿期體重趨勢記錄</li>
+          </ul>
+        </div>
+        <div class="journal-card">
+          <div class="journal-icon">📸</div>
+          <div class="journal-card-title">照片 / 影片</div>
+          <ul class="journal-items">
+            <li>每日至少 1 張清晰近照</li>
+            <li>可愛互動或放風短影片（15–30 秒）</li>
+            <li>如有異狀，附上部位特寫</li>
+            <li>照片含天竺鼠名字文字標記</li>
+            <li>飼主可指定特別想看的角度</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sample journal entry -->
+      <div class="journal-sample">
+        <div class="journal-sample-title">📋 日誌範例 — 奶茶的第 2 天</div>
+        <div class="journal-day">
+          <div class="journal-row"><span class="j-label">飲食</span><span class="j-val"><span class="j-good">✓ 提摩西草吃了一大把，大陸妹全吃光，甜椒吃了一片。飼料正常消耗。飲水量正常。</span></span></div>
+          <div class="journal-row"><span class="j-label">活動</span><span class="j-val"><span class="j-good">✓ 放風 30 分鐘，比昨天更主動跑動，還來聞了我的手，適應中。</span></span></div>
+          <div class="journal-row"><span class="j-label">外觀</span><span class="j-val"><span class="j-good">✓ 眼睛明亮，鼻子乾燥無分泌物，毛髮有光澤，整體狀況良好。</span></span></div>
+          <div class="journal-row"><span class="j-label">糞便</span><span class="j-val"><span class="j-good">✓ 量多且成形，深棕色，正常。</span></span></div>
+          <div class="journal-row"><span class="j-label">體重</span><span class="j-val"><span class="j-good">✓ 今日 872g（昨日 868g）↑ 4g，在正常波動範圍內。</span></span></div>
+          <div class="journal-row"><span class="j-label">特別記錄</span><span class="j-val j-warn">⚠️ 有一次輕微打噴嚏，但只有一次，之後沒有再出現，持續觀察。如明日再出現會主動聯繫。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box reveal" style="margin-top:1.5rem">
+      <span class="note-icon">🚨</span>
+      <div class="note-text"><strong>異常即時通報機制：</strong>以下情況不等到每日日誌，立即透過 Line 聯繫飼主：拒食牧草超過 4 小時（GI 遲緩警訊）、連續糞便減少或不成形、明顯呼吸急促或喘鳴、體重單日下降超過 5%、任何身體部位出現腫脹或異常分泌物。</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking" style="background:var(--white)">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">預約專區</div>
+      <h2>即時查看空檔時段</h2>
+      <p class="section-desc">點選日期查看當日寄宿空位，綠色表示有空，橙色表示快滿，紅色表示已滿。確認後請透過 Line 完成預約。</p>
+    </div>
+    <div class="reveal" id="calendar-root"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">聯絡我們</div>
+      <h2>隨時找得到咕嚕家</h2>
+      <p class="section-desc">第一次預約或有任何疑問，歡迎直接透過以下管道聯絡，我們通常在 2 小時內回覆。</p>
+    </div>
+    <div class="grid-3 reveal">
+      <a href="https://line.me/ti/p/YOURLINEID" target="_blank" class="contact-card" style="text-decoration:none">
+        <div class="contact-icon" style="background:#06C755">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="white"><path d="M20 4C11.16 4 4 10.36 4 18.13c0 4.95 2.78 9.29 7.06 12.02l-.93 5.86 6.3-3.27A19.1 19.1 0 0020 32.27c8.84 0 16-6.36 16-14.14S28.84 4 20 4zm-5.2 17.6l-3.6-3.87 7.1-7.6 3.44 3.87-3.44 3.66 3.6 3.87-7.1 7.6-3.44-3.86 3.44-3.67z"/></svg>
+        </div>
+        <div class="contact-name">Line 官方帳號</div>
+        <div class="contact-handle">@guruhome</div>
+        <div class="contact-desc">預約、詢問、日誌傳送的主要管道。加好友後請留下天竺鼠品種與預計日期。</div>
+        <div class="contact-cta">立即加入 →</div>
+      </a>
+      <a href="https://instagram.com/guruhome.gp" target="_blank" class="contact-card" style="text-decoration:none">
+        <div class="contact-icon" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="white"><rect x="6" y="6" width="28" height="28" rx="7" stroke="white" stroke-width="2.5" fill="none"/><circle cx="20" cy="20" r="7" stroke="white" stroke-width="2.5" fill="none"/><circle cx="29" cy="11" r="2" fill="white"/></svg>
+        </div>
+        <div class="contact-name">Instagram</div>
+        <div class="contact-handle">@guruhome.gp</div>
+        <div class="contact-desc">每日更新寄宿日誌、天竺鼠萌照與飼養知識。追蹤我們讓你的朋友也認識咕嚕家。</div>
+        <div class="contact-cta">追蹤帳號 →</div>
+      </a>
+      <div class="contact-card contact-info">
+        <div class="contact-icon" style="background:var(--navy)">
+          <svg viewBox="0 0 40 40" width="28" height="28" fill="white"><path d="M20 4C13.37 4 8 9.37 8 16c0 8.99 12 20 12 20s12-11.01 12-20c0-6.63-5.37-12-12-12zm0 16a4 4 0 110-8 4 4 0 010 8z"/></svg>
+        </div>
+        <div class="contact-name">服務地區</div>
+        <div class="contact-handle">桃園區 及周邊</div>
+        <div class="contact-desc">
+          <div style="display:flex;flex-direction:column;gap:.4rem;margin-top:.25rem">
+            <span>📍 主要服務：桃園區</span>
+            <span>🚗 到府接送：桃園市各區（依距離收費）</span>
+            <span>🕐 回覆時間：每日 9:00–21:00</span>
+            <span>📅 假日照常服務</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note-box reveal" style="margin-top:1.25rem">
+      <span class="note-icon">📋</span>
+      <div class="note-text"><strong>預約步驟：</strong>① 查看上方空檔日曆確認日期有空 → ② 加入 Line 官方帳號 → ③ 告知日期、天數、天竺鼠數量與品種 → ④ 第一次請安排見面確認環境（約 15 分鐘）→ ⑤ 出發前一天確認交接時間。</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>咕嚕家 · 天竺鼠專屬寄宿美容</strong><br>
+  桃園區 · 主力服務出差族、旅遊族飼主<br>
+  Line 預約 · IG 每日更新 · 第一次預約歡迎先來看環境<br><br>
+  <span style="font-size:.8rem;opacity:.6">© 2026 咕嚕家 GuruHome. 以愛照顧每一隻天竺鼠。</span>
+</footer>
+
+<script>
+function switchFood(tab) {
+  document.querySelectorAll('.food-pane').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.food-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('food-' + tab).style.display = 'grid';
+  event.target.classList.add('active');
+}
+function switchService(tab) {
+  document.querySelectorAll('.service-pane').forEach(p => { p.style.display = 'none'; p.classList.remove('active'); });
+  document.querySelectorAll('.service-tab').forEach(t => t.classList.remove('active'));
+  const pane = document.getElementById('svc-' + tab);
+  pane.style.display = 'block';
+  pane.classList.add('active');
+  event.target.classList.add('active');
+}
+// ── BREED PHOTOS (Wikipedia API) ──────────────────
+(function(){
+  const breeds = [
+    { page: 'Guinea_pig',           name: '美國短毛天竺鼠' },
+    { page: 'Abyssinian_guinea_pig', name: '阿比西尼亞天竺鼠' },
+    { page: 'Peruvian_guinea_pig',  name: '秘魯長毛天竺鼠' },
+    { page: 'Teddy_guinea_pig',     name: '泰迪天竺鼠' },
+    { page: 'Dutch_guinea_pig',     name: '荷蘭天竺鼠' },
+    { page: 'Skinny_pig',           name: '無毛天竺鼠' },
+  ];
+  const containers = document.querySelectorAll('.breed-img');
+  breeds.forEach(function(b, i){
+    var c = containers[i];
+    if(!c) return;
+    var img = document.createElement('img');
+    img.alt = b.name;
+    img.setAttribute('style','position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .5s;border-radius:0;z-index:2');
+    c.insertBefore(img, c.firstChild);
+    var svg = c.querySelector('svg');
+    fetch('https://en.wikipedia.org/w/api.php?action=query&titles='+b.page+'&prop=pageimages&pithumbsize=500&format=json&origin=*')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var pages = Object.values(d.query.pages);
+        var thumb = pages[0] && pages[0].thumbnail && pages[0].thumbnail.source;
+        if(thumb){
+          img.onload = function(){
+            img.style.opacity='1';
+            if(svg) svg.style.opacity='0';
+            c.style.background='#111';
+          };
+          img.src = thumb;
+        }
+      })
+      .catch(function(){});
+  });
+})();
+
+// ── CALENDAR ──────────────────────────────────────
+(function(){
+  const SLOTS = ['09:00','10:00','11:00','14:00','15:00','16:00','18:00','19:00'];
+  const MAX_CAGES = 4;
+  const today = new Date(); today.setHours(0,0,0,0);
+
+  // Seed pseudo-random bookings for realism
+  function seededRand(seed){ let x=Math.sin(seed+1)*10000; return x-Math.floor(x); }
+  function getBookings(y,m,d){
+    const seed = y*10000+m*100+d;
+    const dt = new Date(y,m,d); if(dt<today) return [];
+    const n = Math.floor(seededRand(seed)*SLOTS.length);
+    const taken=new Set();
+    for(let i=0;i<n;i++) taken.add(SLOTS[Math.floor(seededRand(seed+i*37)*SLOTS.length)]);
+    return SLOTS.map(s=>({slot:s,taken:taken.has(s)}));
+  }
+  function getCages(y,m,d){
+    const seed=y*10000+m*100+d;
+    const dt=new Date(y,m,d); if(dt<today) return 0;
+    return MAX_CAGES - Math.floor(seededRand(seed)*MAX_CAGES);
+  }
+
+  let viewY=today.getFullYear(), viewM=today.getMonth();
+  let selectedKey=null;
+
+  const root=document.getElementById('calendar-root');
+  root.innerHTML='<div class="cal-wrap"><div class="cal-header"><div class="cal-nav"><button class="cal-nav-btn" id="cal-prev">‹</button><div class="cal-month" id="cal-month-label"></div><button class="cal-nav-btn" id="cal-next">›</button></div><div class="cal-legend"><span class="leg-item"><span class="leg-dot" style="background:#22C55E"></span>有空位</span><span class="leg-item"><span class="leg-dot" style="background:#F59E0B"></span>快滿了</span><span class="leg-item"><span class="leg-dot" style="background:#EF4444"></span>已滿</span><span class="leg-item"><span class="leg-dot" style="background:#CBD5E1"></span>公休</span></div></div><div class="cal-grid" id="cal-grid"></div><div id="cal-detail"></div></div>';
+
+  const MONTHS=['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+  const DOWS=['日','一','二','三','四','五','六'];
+  const CLOSED_DOW=[]; // e.g. [0] for Sunday off — currently none
+
+  function renderCal(){
+    document.getElementById('cal-month-label').textContent=`${viewY} 年 ${MONTHS[viewM]}`;
+    const grid=document.getElementById('cal-grid');
+    grid.innerHTML=DOWS.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+
+    const first=new Date(viewY,viewM,1).getDay();
+    for(let i=0;i<first;i++) grid.innerHTML+=`<div class="cal-day empty"></div>`;
+
+    const days=new Date(viewY,viewM+1,0).getDate();
+    for(let d=1;d<=days;d++){
+      const dt=new Date(viewY,viewM,d);
+      const isPast=dt<today;
+      const dow=dt.getDay();
+      const isClosed=CLOSED_DOW.includes(dow);
+      const cages=getCages(viewY,viewM,d);
+      const key=`${viewY}-${viewM}-${d}`;
+      let cls='cal-day', statusDot='', availText='';
+      if(isPast) cls+=' past';
+      else if(isClosed){ cls+=' closed'; statusDot='<div class="cal-status" style="background:#CBD5E1"></div>'; availText='<div class="cal-avail" style="color:#94A3B8">公休</div>'; }
+      else if(cages===0){ cls+=' full'; statusDot='<div class="cal-status" style="background:#EF4444"></div>'; availText='<div class="cal-avail" style="color:#EF4444">已滿</div>'; }
+      else if(cages<=1){ cls+=' limited'; statusDot='<div class="cal-status" style="background:#F59E0B"></div>'; availText=`<div class="cal-avail" style="color:#B45309">剩 ${cages} 位</div>`; }
+      else{ cls+=' open'; statusDot='<div class="cal-status" style="background:#22C55E"></div>'; availText=`<div class="cal-avail" style="color:#166534">${cages} 位空</div>`; }
+      if(key===selectedKey) cls+=' selected';
+      grid.innerHTML+=`<div class="${cls}" data-key="${key}" data-y="${viewY}" data-m="${viewM}" data-d="${d}"><div class="cal-date">${d}</div>${statusDot}${availText}</div>`;
+    }
+    grid.querySelectorAll('.cal-day:not(.empty):not(.past):not(.full):not(.closed)').forEach(el=>{
+      el.addEventListener('click',()=>{ selectedKey=el.dataset.key; showDetail(+el.dataset.y,+el.dataset.m,+el.dataset.d); renderCal(); });
+    });
+  }
+
+  function showDetail(y,m,d){
+    const bookings=getBookings(y,m,d);
+    const weekdays=['日','一','二','三','四','五','六'];
+    const wd=weekdays[new Date(y,m,d).getDay()];
+    const label=`${y} 年 ${m+1} 月 ${d} 日（${wd}）`;
+    const cages=getCages(y,m,d);
+    const panel=document.getElementById('cal-detail');
+    const slotHTML=bookings.map(b=>`<button class="slot-btn ${b.taken?'taken':'available'}" ${b.taken?'disabled':''}>${b.slot}${b.taken?' 已預約':''}</button>`).join('');
+    panel.innerHTML=`<div class="detail-panel"><div class="detail-date">📅 ${label} — 目前剩餘寄宿空位：<span style="font-weight:700;color:${cages>1?'#166534':'#B45309'}">${cages} / ${MAX_CAGES} 位</span></div><div class="slot-grid">${slotHTML}</div><div class="book-note">點選時段確認無人預約後，請透過 Line 完成最終預約確認。時段僅供參考，以 Line 確認為準。</div><a href="https://line.me/ti/p/YOURLINEID" target="_blank" class="book-btn">💬 前往 Line 預約</a></div>`;
+  }
+
+  document.getElementById('cal-prev').addEventListener('click',()=>{ viewM--; if(viewM<0){viewM=11;viewY--;} selectedKey=null; document.getElementById('cal-detail').innerHTML=''; renderCal(); });
+  document.getElementById('cal-next').addEventListener('click',()=>{ viewM++; if(viewM>11){viewM=0;viewY++;} selectedKey=null; document.getElementById('cal-detail').innerHTML=''; renderCal(); });
+
+  renderCal();
+})();
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
